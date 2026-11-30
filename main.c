@@ -20,6 +20,23 @@ void pausar(void){ /* Funsão que espera o usuário apertar enter para continuar
     getchar();
 
 }
+/*========= FUNÇOES PARA OPERAÇÕES DA CALCULADORA ========*/
+
+int soma(float n, float n2){
+    float soma;
+    printf("Digite o numero a ser somado(numeros decimais devem estar \n 
+            acompanhados de "." ao invés de ","):\n");
+    scanf("%.2f\n", &n);
+    printf("Digite o segundo e ultimo número para somar(numeros decimais devem estar \n
+            acompanhados de "." ao invés de ","):\n");
+    scanf("%.2f", &n2);
+    printf("========== PROCESSANDO ==========\n");
+    soma = n + n2;
+    printf("Resultado: %.2f", soma);
+    return 0;
+}
+
+
 /*========= MENUS =============*/
 
 int main(){ // Função principal do programa
@@ -44,7 +61,7 @@ int main(){ // Função principal do programa
         printf("0 - Encerrar o Programa.\n");
         switch(menu){
             case 1:
-
+                soma(soma);
                 pausar();
                 break;
             case 2:
