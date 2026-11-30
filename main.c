@@ -24,11 +24,11 @@ void pausar(void){ /* Funsão que espera o usuário apertar enter para continuar
 
 int soma(float n, float n2){
     float soma;
-    printf("Digite o numero a ser somado(numeros decimais devem estar \n 
-            acompanhados de "." ao invés de ","):\n");
+    printf("Digite o numero a ser somado(numeros decimais devem estar \n"); 
+    printf(" acompanhados de ponto ao invés de virgula):\n");
     scanf("%.2f\n", &n);
-    printf("Digite o segundo e ultimo número para somar(numeros decimais devem estar \n
-            acompanhados de "." ao invés de ","):\n");
+    printf("Digite o segundo e ultimo número para somar(numeros decimais devem estar \n");
+    printf("acompanhados de ponto ao invés de virgula):\n");
     scanf("%.2f", &n2);
     printf("========== PROCESSANDO ==========\n");
     soma = n + n2;
