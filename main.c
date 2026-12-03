@@ -22,7 +22,7 @@ void pausar(void){ /* Funsão que espera o usuário apertar enter para continuar
 }
 /*========= FUNÇOES PARA OPERAÇÕES DA CALCULADORA ========*/
 
-int soma(double n, double n2){
+double soma(double n, double n2){
     limparTerminal();
     double somei;
     printf("Digite o numero a ser somado(numeros decimais devem estar \n"); 
