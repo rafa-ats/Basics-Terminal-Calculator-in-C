@@ -32,6 +32,7 @@ int soma(float n, float n2){
     scanf("%f", &n2);
     somei = n + n2;
     printf("Resultado: %.2f", somei);
+    pausar();
     return somei;
 }
 
