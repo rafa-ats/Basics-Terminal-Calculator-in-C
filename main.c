@@ -33,7 +33,6 @@ int soma(float n, float n2){
     somei = n + n2;
     printf("Resultado: %.2f", somei);
     return somei;
-
 }
 
 
@@ -64,25 +63,25 @@ int main(){ // Função principal do programa
         switch(menu){
             case 1:
                 soma(num1, num2);
-                pausar();
+                
                 break;
             case 2:
-                pausar();
+                
                 break;
             case 3:
-                pausar();
+                
                 break;
             case 4:
-                pausar();
+                
                 break;
             case 5:
-                pausar();
+                
                 break;
             case 6:
-                pausar();
+                
                 break;
             case 7:
-                pausar();
+                
                 break;
             case 0:
                 printf("Saindo do sistema....\n");
