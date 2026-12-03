@@ -22,17 +22,17 @@ void pausar(void){ /* Funsão que espera o usuário apertar enter para continuar
 }
 /*========= FUNÇOES PARA OPERAÇÕES DA CALCULADORA ========*/
 
-int soma(float n, float n2){
+int soma(double n, double n2){
     limparTerminal();
-    float somei;
+    double somei;
     printf("Digite o numero a ser somado(numeros decimais devem estar \n"); 
     printf(" acompanhados de ponto ao invés de virgula):\n");
-    scanf("%f", &n);
+    scanf("%lf", &n);
     printf("Digite o segundo e ultimo número para somar(numeros decimais devem estar \n");
     printf(" acompanhados de ponto ao invés de virgula):\n");
-    scanf("%f", &n2);
+    scanf("%lf", &n2);
     somei = n + n2;
-    printf("Resultado: %.2f", somei);
+    printf("Resultado: %.2lf", somei);
     pausar();
     return somei;
 }
@@ -45,7 +45,7 @@ int main(){ // Função principal do programa
 
     // inicio de construção do menu
     int menu;
-    float num1, num2;
+    double num1, num2;
     do 
     {
         limparTerminal(); //limpa a tela do terminal apos cada operação
