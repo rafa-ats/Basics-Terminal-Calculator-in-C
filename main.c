@@ -16,13 +16,14 @@ void limparTerminal(void){ /* Função que limpa o terminal de acordo com o S.O 
 
 }
 void pausar(void){ /* Funsão que espera o usuário apertar enter para continuar a execução */
-    printf("Pressione ENTER para continuar ...");
+    printf("\n Pressione ENTER para continuar ...");
     getchar();
 
 }
 /*========= FUNÇOES PARA OPERAÇÕES DA CALCULADORA ========*/
 
 int soma(float n, float n2){
+    limparTerminal();
     float somei;
     printf("Digite o numero a ser somado(numeros decimais devem estar \n"); 
     printf(" acompanhados de ponto ao invés de virgula):\n");
@@ -47,7 +48,7 @@ int main(){ // Função principal do programa
     float num1, num2;
     do 
     {
-        
+        limparTerminal(); //limpa a tela do terminal apos cada operação
         printf("====================================\n");
         printf("    CALCULADORA QUASE AVANÇADA      \n");
         printf("====================================\n");
@@ -64,25 +65,25 @@ int main(){ // Função principal do programa
         switch(menu){
             case 1:
                 soma(num1, num2);
-                
+                pausar();
                 break;
             case 2:
-                
+                pausar();
                 break;
             case 3:
-                
+                pausar();
                 break;
             case 4:
-                
+                pausar();   
                 break;
             case 5:
-                
+                pausar();
                 break;
             case 6:
-                
+                pausar();   
                 break;
             case 7:
-                
+                pausar();
                 break;
             case 0:
                 printf("Saindo do sistema....\n");
