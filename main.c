@@ -44,6 +44,7 @@ int main(){ // Função principal do programa
 
     // inicio de construção do menu
     int menu;
+    float num1, num2;
     do 
     {
         limparTerminal(); // ao voltar para aq ele limpa o terminal anterior
@@ -59,9 +60,10 @@ int main(){ // Função principal do programa
         printf("6 - Raíz Quadrada.\n");
         printf("7 - Potencia.\n");
         printf("0 - Encerrar o Programa.\n");
+        scanf("%d", &menu);
         switch(menu){
             case 1:
-                soma(&somei);
+                soma(num1, num2);
                 pausar();
                 break;
             case 2:
@@ -87,7 +89,7 @@ int main(){ // Função principal do programa
                 break;
             default:
                 printf("Opção inválida!\n");
-                pausar();
+                break;
             }
     }while(menu != 0);
     return 0;
