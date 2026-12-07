@@ -75,13 +75,14 @@ double multiplicacao(double nnnn, double nnnn2){
     pausar();
     return multiplica;
 }
-int fatorial(int numm1){
-    if (numm1 == 0 || numm1 == 1){
+double fatorial(double numm1){
+    limparTerminal();
+    if (numm1 == 0){
+        pausar();
         return 1;
     }
-    printf("Digite o numero para calcular o fatorial:\n");
-    scanf("%d", &numm1);
     return numm1 * fatorial(numm1 - 1);
+
 }
 /*========= MENUS =============*/
 
@@ -89,8 +90,8 @@ int main(){ // Função principal do programa
     // Declaração de variaveis da função main
 
     // inicio de construção do menu
-    int menu, fatorialResultado;
-    double num1, num2;
+    int menu;;
+    double num1, num2, numero, fatorialResultado;
     do 
     {
         limparTerminal(); //limpa a tela do terminal apos cada operação
@@ -125,8 +126,10 @@ int main(){ // Função principal do programa
                 pausar();
                 break;
             case 5:
-                fatorialResultado = fatorial(num1);
-                printf("Resultado: %d", fatorialResultado);
+                printf("Digite o numero para calcular o fatorial:\n");
+                scanf("%lf", &numero);
+                fatorialResultado = fatorial(numero);
+                printf("Resultado: %lf", fatorialResultado);
                 pausar();
                 break;
             case 6:
