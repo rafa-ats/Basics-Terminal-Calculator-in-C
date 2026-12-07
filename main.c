@@ -25,18 +25,27 @@ void pausar(void){ /* Funsão que espera o usuário apertar enter para continuar
 double soma(double n, double n2){
     limparTerminal();
     double somei;
-    printf("Digite o numero a ser somado(numeros decimais devem estar \n"); 
-    printf(" acompanhados de ponto ao invés de virgula):\n");
+    printf("Digite o numero a ser somado(numeros decimais devem usar .)\n");
     scanf("%lf", &n);
-    printf("Digite o segundo e ultimo número para somar(numeros decimais devem estar \n");
-    printf(" acompanhados de ponto ao invés de virgula):\n");
+    printf("Digite o segundo e ultimo número para somar(numeros decimais usar .)\n");
     scanf("%lf", &n2);
     somei = n + n2;
     printf("Resultado: %.2lf", somei);
     pausar();
     return somei;
 }
-
+double subtracao(double nn, double nn2){
+    limparTerminal();
+    double subraido;
+    printf("Digite o numero a ser subtraido(numeros decimais devem usar .)\n");
+    scanf("%lf", &nn);
+    printf("Digite o segundo e ultimo número para subtrair(numeros decimais usar .)\n");
+    scanf("%lf", &nn2);
+    subraido = nn - nn2;
+    printf("Resultado: %.2lf", subraido);
+    pausar();
+    return subraido;
+}
 
 /*========= MENUS =============*/
 
@@ -68,6 +77,7 @@ int main(){ // Função principal do programa
                 pausar();
                 break;
             case 2:
+                subtracao(num1, num2);
                 pausar();
                 break;
             case 3:
