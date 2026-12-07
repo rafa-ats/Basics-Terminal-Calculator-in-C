@@ -63,6 +63,18 @@ double divisao(double nnn, double nnn2){
     pausar();
     return dividi;
 } 
+double multiplicacao(double nnnn, double nnnn2){
+    limparTerminal();
+    double multiplica;
+    printf("Digite o numero a ser multiplicado(numeros decimais devem usar .)\n");
+    scanf("%lf", &nnnn);
+    printf("Digite o segundo e ultimo número para multiplicar(numeros decimais usar .)\n");
+    scanf("%lf", &nnnn2);
+    multiplica = nnnn * nnnn2;
+    printf("Resultado: %.2lf", multiplica);
+    pausar();
+    return multiplica;
+}
 /*========= MENUS =============*/
 
 int main(){ // Função principal do programa
@@ -101,7 +113,8 @@ int main(){ // Função principal do programa
                 pausar();
                 break;
             case 4:
-                pausar();   
+                multiplicacao(num1, num2);
+                pausar();
                 break;
             case 5:
                 pausar();
