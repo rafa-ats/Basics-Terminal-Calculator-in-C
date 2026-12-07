@@ -46,7 +46,23 @@ double subtracao(double nn, double nn2){
     pausar();
     return subraido;
 }
-
+double divisao(double nnn, double nnn2){
+    limparTerminal();
+    double dividi;
+    printf("Digite o numero a ser dividido(numeros decimais devem usar .)\n");
+    scanf("%lf", &nnn);
+    printf("Digite o segundo e ultimo número para dividir(numeros decimais usar .)\n");
+    scanf("%lf", &nnn2);
+    if (nnn2 == 0){
+        printf("Não é possível dividir por 0!\n");
+        pausar();
+        return 1;
+    }
+    dividi = nnn / nnn2;
+    printf("Resultado: %.2lf", dividi);
+    pausar();
+    return dividi;
+} 
 /*========= MENUS =============*/
 
 int main(){ // Função principal do programa
@@ -81,6 +97,7 @@ int main(){ // Função principal do programa
                 pausar();
                 break;
             case 3:
+                divisao(num1, num2);
                 pausar();
                 break;
             case 4:
