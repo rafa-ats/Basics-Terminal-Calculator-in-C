@@ -37,6 +37,17 @@ void ler_linha(char *s, int tam){
     }
    
 }
+void ler_int(const char *msg, int min, int max){
+    char linha[50];
+    int valor;
+    while(1){
+        printf("%s", msg);
+        ler_linha(linha, sizeof(linha));
+        if(sscanf(linha, "%d", &valor) == 1 && valor >= min && valor <= max)
+            return valor;
+        printf("Valor Inválido! Favor digitar valores em torno de %d e %d\n", min, max);
+    }
+}
 /*========= FUNÇOES PARA OPERAÇÕES DA CALCULADORA ========*/
 
 double soma(double n, double n2){
@@ -92,7 +103,7 @@ double multiplicacao(double nnnn, double nnnn2){
     pausar();
     return multiplica;
 }
-double fatorial(double numm1){
+/*double fatorial(double numm1){
     limparTerminal();
     if (numm1 == 0){
         pausar();
@@ -100,7 +111,7 @@ double fatorial(double numm1){
     }
     return numm1 * fatorial(numm1 - 1);
 
-}
+}*/
 /*========= MENUS =============*/
 
 int main(){ // Função principal do programa
@@ -108,7 +119,7 @@ int main(){ // Função principal do programa
 
     // inicio de construção do menu
     int menu;;
-    double num1, num2, numero, fatorialResultado;
+    double num1, num2;
     do 
     {
         limparTerminal(); //limpa a tela do terminal apos cada operação
@@ -124,7 +135,7 @@ int main(){ // Função principal do programa
         printf("6 - Raíz Quadrada.\n");
         printf("7 - Potencia.\n");
         printf("0 - Encerrar o Programa.\n");
-        scanf("%d", &menu);
+        menu = ler_int("Opção:", 0, 7);
         switch(menu){
             case 1:
                 soma(num1, num2);
@@ -143,10 +154,7 @@ int main(){ // Função principal do programa
                 pausar();
                 break;
             case 5:
-                printf("Digite o numero para calcular o fatorial:\n");
-                scanf("%lf", &numero);
-                fatorialResultado = fatorial(numero);
-                printf("Resultado: %lf", fatorialResultado);
+                
                 pausar();
                 break;
             case 6:
@@ -154,12 +162,6 @@ int main(){ // Função principal do programa
                 break;
             case 7:
                 pausar();
-                break;
-            case 0:
-                printf("Saindo do sistema....\n");
-                break;
-            default:
-                printf("Opção inválida!\n");
                 break;
             }
     }while(menu != 0);
