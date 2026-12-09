@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 /*==================================
  * FUNÇÕES BASICAS DO SISTEMA
@@ -19,6 +20,22 @@ void pausar(void){ /* Funsão que espera o usuário apertar enter para continuar
     printf("\n Pressione ENTER para continuar ...");
     getchar();
 
+}
+void ler_linha(char *s, int tam){
+    int len, c;
+    if(fgets(s, tam, stdin) == NULL){
+        printf("\n Entrada encerrada\n");
+        exit(1);
+    }
+    len = strlen(s);
+    if(len > 0 && s[len - 1] == '\n'){
+        s[len - 1 ] = '\0';
+
+    }else{
+        while((c = getchar()) != '\n' && c != EOF)
+            ;
+    }
+   
 }
 /*========= FUNÇOES PARA OPERAÇÕES DA CALCULADORA ========*/
 
