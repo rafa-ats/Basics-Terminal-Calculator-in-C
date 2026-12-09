@@ -51,60 +51,60 @@ int ler_int(const char *msg, int min, int max){
 }
 /*========= FUNÇOES PARA OPERAÇÕES DA CALCULADORA ========*/
 
-double soma(double n, double n2){
+float soma( float n, float n2){
     limparTerminal();
-    double somei;
+    float somei;
     printf("Digite o numero a ser somado(numeros decimais devem usar .)\n");
-    scanf("%lf", &n);
+    scanf("%f", &n);
     printf("Digite o segundo e ultimo número para somar(numeros decimais usar .)\n");
-    scanf("%lf", &n2);
+    scanf("%f", &n2);
     somei = n + n2;
-    printf("Resultado: %.2lf", somei);
+    printf("Resultado: %.2f", somei);
     pausar();
     return somei;
 }
-double subtracao(double nn, double nn2){
+float subtracao(float nn, float nn2){
     limparTerminal();
-    double subraido;
+    float subraido;
     printf("Digite o numero a ser subtraido(numeros decimais devem usar .)\n");
-    scanf("%lf", &nn);
+    scanf("%f", &nn);
     printf("Digite o segundo e ultimo número para subtrair(numeros decimais usar .)\n");
-    scanf("%lf", &nn2);
+    scanf("%f", &nn2);
     subraido = nn - nn2;
-    printf("Resultado: %.2lf", subraido);
+    printf("Resultado: %.2f", subraido);
     pausar();
     return subraido;
 }
-double divisao(double nnn, double nnn2){
+float divisao(float nnn, float nnn2){
     limparTerminal();
-    double dividi;
+    float dividi;
     printf("Digite o numero a ser dividido(numeros decimais devem usar .)\n");
-    scanf("%lf", &nnn);
+    scanf("%f", &nnn);
     printf("Digite o segundo e ultimo número para dividir(numeros decimais usar .)\n");
-    scanf("%lf", &nnn2);
+    scanf("%f", &nnn2);
     if (nnn2 == 0){
         printf("Não é possível dividir por 0!\n");
         pausar();
         return 1;
     }
     dividi = nnn / nnn2;
-    printf("Resultado: %.2lf", dividi);
+    printf("Resultado: %.2f", dividi);
     pausar();
     return dividi;
 } 
-double multiplicacao(double nnnn, double nnnn2){
+float multiplicacao(float nnnn, float nnnn2){
     limparTerminal();
-    double multiplica;
+    float multiplica;
     printf("Digite o numero a ser multiplicado(numeros decimais devem usar .)\n");
-    scanf("%lf", &nnnn);
+    scanf("%f", &nnnn);
     printf("Digite o segundo e ultimo número para multiplicar(numeros decimais usar .)\n");
-    scanf("%lf", &nnnn2);
+    scanf("%f", &nnnn2);
     multiplica = nnnn * nnnn2;
-    printf("Resultado: %.2lf", multiplica);
+    printf("Resultado: %.2f", multiplica);
     pausar();
     return multiplica;
 }
-/*double fatorial(double numm1){
+/*float fatorial(float numm1){
     limparTerminal();
     if (numm1 == 0){
         pausar();
@@ -120,7 +120,7 @@ int main(){ // Função principal do programa
 
     // inicio de construção do menu
     int menu;;
-    double num1, num2;
+    float num1, num2;
     do 
     {
         limparTerminal(); //limpa a tela do terminal apos cada operação
