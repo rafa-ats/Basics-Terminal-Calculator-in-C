@@ -6,6 +6,11 @@
 #include <ctype.h>
 #include <string.h>
 
+struct calculadora{
+    float num1;
+    float num2;
+    float resultado;
+};
 /*==================================
  * FUNÇÕES BASICAS DO SISTEMA
  *==================================*/
@@ -49,57 +54,68 @@ int ler_int(const char *msg, int min, int max){
         printf("Valor Inválido! Favor digitar valores em torno de %d e %d\n", min, max);
     }
 }
+/*========= FUNÇÕES DE GERENCIAMENTO DE MEMORIA ==========*/
+void iniciar(struct calculadora *c){
+    c->num1 = 0;
+    c->num2 = 0;
+    c->resultado = 0;
+}
+
 /*========= FUNÇOES PARA OPERAÇÕES DA CALCULADORA ========*/
 
-float soma( float n, float n2){
+float soma(struct calculadora calc){
+    iniciar(&calc);
     limparTerminal();
     float somei;
     printf("Digite o numero a ser somado(numeros decimais devem usar .)\n");
-    scanf("%f", &n);
+    scanf("%f", &calc.num1);
     printf("Digite o segundo e ultimo número para somar(numeros decimais usar .)\n");
-    scanf("%f", &n2);
-    somei = n + n2;
+    scanf("%f", &calc.num2);
+    somei = calc.num1 + calc.num2;
     printf("Resultado: %.2f", somei);
     pausar();
     return somei;
 }
-float subtracao(float nn, float nn2){
+float subtracao(struct calculadora calc){
+    iniciar(&calc);
     limparTerminal();
     float subraido;
     printf("Digite o numero a ser subtraido(numeros decimais devem usar .)\n");
-    scanf("%f", &nn);
+    scanf("%f", &calc.num1  );
     printf("Digite o segundo e ultimo número para subtrair(numeros decimais usar .)\n");
-    scanf("%f", &nn2);
-    subraido = nn - nn2;
+    scanf("%f", &calc.num2);
+    subraido = calc.num1 - calc.num2;
     printf("Resultado: %.2f", subraido);
     pausar();
     return subraido;
 }
-float divisao(float nnn, float nnn2){
+float divisao(struct calculadora calc   ){
+    iniciar(&calc);
     limparTerminal();
     float dividi;
     printf("Digite o numero a ser dividido(numeros decimais devem usar .)\n");
-    scanf("%f", &nnn);
+    scanf("%f", &calc.num1);
     printf("Digite o segundo e ultimo número para dividir(numeros decimais usar .)\n");
-    scanf("%f", &nnn2);
-    if (nnn2 == 0){
+    scanf("%f", &calc.num2);
+    if (calc.num2 == 0){
         printf("Não é possível dividir por 0!\n");
         pausar();
         return 1;
     }
-    dividi = nnn / nnn2;
+    dividi = calc.num1 / calc.num2;
     printf("Resultado: %.2f", dividi);
     pausar();
     return dividi;
 } 
-float multiplicacao(float nnnn, float nnnn2){
+float multiplicacao(struct calculadora calc){
+    iniciar(&calc);
     limparTerminal();
     float multiplica;
     printf("Digite o numero a ser multiplicado(numeros decimais devem usar .)\n");
-    scanf("%f", &nnnn);
+    scanf("%f", &calc.num1);
     printf("Digite o segundo e ultimo número para multiplicar(numeros decimais usar .)\n");
-    scanf("%f", &nnnn2);
-    multiplica = nnnn * nnnn2;
+    scanf("%f", &calc.num2);
+    multiplica = calc.num1 * calc.num2;
     printf("Resultado: %.2f", multiplica);
     pausar();
     return multiplica;
@@ -119,8 +135,9 @@ int main(){ // Função principal do programa
     // Declaração de variaveis da função main
 
     // inicio de construção do menu
-    int menu;;
-    float num1, num2;
+    int menu;
+    struct calculadora calc;
+    iniciar(&calc);
     do 
     {
         limparTerminal(); //limpa a tela do terminal apos cada operação
@@ -139,27 +156,28 @@ int main(){ // Função principal do programa
         menu = ler_int("Opção:", 0, 7);
         switch(menu){
             case 1:
-                soma(num1, num2);
+                soma(calc);
                 pausar();
                 break;
             case 2:
-                subtracao(num1, num2);
+                subtracao(calc);
                 pausar();
                 break;
             case 3:
-                divisao(num1, num2);
+                divisao(calc);
                 pausar();
                 break;
             case 4:
-                multiplicacao(num1, num2);
+                multiplicacao(calc);
                 pausar();
                 break;
             case 5:
-                
+                fatorial(calc);
                 pausar();
                 break;
             case 6:
-                pausar();   
+                
+                pausar();
                 break;
             case 7:
                 pausar();
