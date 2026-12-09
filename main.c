@@ -4,6 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <ctype.h>
+#include <string.h>
 
 /*==================================
  * FUNÇÕES BASICAS DO SISTEMA
@@ -37,7 +38,7 @@ void ler_linha(char *s, int tam){
     }
    
 }
-void ler_int(const char *msg, int min, int max){
+int ler_int(const char *msg, int min, int max){
     char linha[50];
     int valor;
     while(1){
